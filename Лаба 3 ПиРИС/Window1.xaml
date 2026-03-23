@@ -1,0 +1,76 @@
+﻿<Window x:Class="Лаба_3_ПиРИС.Window1"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Лаба_3_ПиРИС"
+        mc:Ignorable="d"
+        Title="Window1" Height="477" Width="853">
+
+    <Grid>
+        <Label x:Name="lUser" Content="Label" 
+HorizontalAlignment="Left" Margin="10,8,0,0" 
+VerticalAlignment="Top" Height="46" Width="340" FontSize="24"/>
+        <DataGrid x:Name="myDataGrid" AutoGenerateColumns="False" Margin="16,188,199,25">
+            <DataGrid.Columns>
+                <!-- Столбец «Название товара» -->
+                <DataGridTextColumn Header="ID товара" Binding="{Binding Name}" Width="65"/>
+                <DataGridTextColumn Header="Название товара" Binding="{Binding Name}" Width="110"/>
+                <!-- Столбец «Тип товара» -->
+                <DataGridComboBoxColumn Header="Тип товара" 
+                               ItemsSource="{Binding Path=DataContext.ProductTypes, RelativeSource={RelativeSource AncestorType={x:Type Window}}}"
+                               SelectedItemBinding="{Binding ProductType}"
+                               Width="80"/>
+
+                <!-- Столбец «Количество товара» -->
+                <DataGridTextColumn Header="Количество товара" Binding="{Binding Quantity}" Width="115"/>
+
+                <!-- Столбец «Цена за товар» -->
+                <DataGridTextColumn Header="Цена за товар" Binding="{Binding Price}" Width="90"/>
+                <DataGridTextColumn Header="Цена в валюте" Binding="{Binding Price}" Width="95"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Label Content="Котировки" HorizontalAlignment="Left" 
+Margin="677,206,0,0" VerticalAlignment="Top" Height="37" 
+Width="136" FontSize="18"/>
+        <Button x:Name="bQuotes" Content="Получить котировки" 
+HorizontalAlignment="Left" Height="36" Margin="677,170,0,0" 
+VerticalAlignment="Top" Width="136"/>
+        <Button x:Name="bAnalys" Content="Провести анализ" 
+HorizontalAlignment="Left" Height="38" Margin="677,119,0,0" 
+VerticalAlignment="Top" Width="136"/>
+        <Slider x:Name="sMarkup" HorizontalAlignment="Left" 
+Margin="236,128,0,0" VerticalAlignment="Top" Width="202" ValueChanged="sMarkup_ValueChanged_1" />
+        <Label x:Name="lMarkup" Content="100%" 
+HorizontalAlignment="Left" Margin="450,124,0,0" 
+VerticalAlignment="Top"/>
+        <Button x:Name="bMarkup" Content="Установить наценку" 
+HorizontalAlignment="Left" Margin="513,119,0,0" 
+VerticalAlignment="Top" Height="38" Width="145" Click="bMarkup_Click" />
+        <Button x:Name="bAdd" Content="Добавить информацию" 
+HorizontalAlignment="Left" Margin="677,59,0,0" 
+VerticalAlignment="Top" Height="40" Width="136" />
+        <Button x:Name="bUpdate" Content="Обновить БД" 
+HorizontalAlignment="Left" Margin="16,121,0,0" 
+VerticalAlignment="Top" Height="38" Width="136" Click="bUpdate_Click" />
+        <TextBlock HorizontalAlignment="Left" 
+Margin="180,46,0,0" TextWrapping="Wrap" Text="Тип товара" 
+VerticalAlignment="Top" Width="136"/>
+        <Border HorizontalAlignment="Left" Height="188" 
+Margin="677,248,0,0" VerticalAlignment="Top" Width="136">
+            <ListBox x:Name="lbQuotes"/>
+        </Border>
+        <ComboBox Margin="189,68,537,371">
+            <ComboBox Height="10" Width="1"/>
+        </ComboBox>
+        <TextBox TextWrapping="Wrap" Width="120" Margin="513,67,220,372" TextChanged="TextBox_TextChanged"/>
+        <TextBlock TextWrapping="Wrap" Margin="513,41,220,394"><Run Language="ru-ru" Text="Цена за товар"/></TextBlock>
+        <TextBox TextWrapping="Wrap" Width="120" Margin="366,67,367,372"/>
+        <TextBlock TextWrapping="Wrap" Margin="366,41,364,379"><Run Language="ru-ru" Text="Количество товара"/></TextBlock>
+        <TextBox TextWrapping="Wrap" Width="120" TextChanged="TextBox_TextChanged_1" Margin="32,67,701,373"/>
+        <TextBlock TextWrapping="Wrap" Margin="32,46,693,374"><Run Language="ru-ru" Text="Название товара"/></TextBlock>
+
+
+    </Grid>
+</Window>
